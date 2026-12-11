@@ -414,8 +414,8 @@ class _JarvisScreenState extends State<JarvisScreen>
             if (result.finalResult) {
               String userInput = result.recognizedWords.toLowerCase();
               print("Heard: $userInput");
-              if (userInput.contains('Zee') ||
-                  userInput.contains('hey Zee')) {
+              if (userInput.contains('zee') ||
+                  userInput.contains('hey zee')) {
                 setState(() => _isWakeWordDetected = true);
                 _playWakeSound();
 
@@ -473,7 +473,7 @@ class _JarvisScreenState extends State<JarvisScreen>
                   userInput.contains("exit conversation")) {
                 _endConversationMode();
                 speak(
-                    "Ending conversation mode. Just say 'Hey Zee' when you need me again.");
+                    "Ending conversation mode. Just say 'Hey zee' when you need me again.");
                 return;
               }
 
@@ -583,7 +583,7 @@ class _JarvisScreenState extends State<JarvisScreen>
 
       String initialInstruction = '''
       From now onwards, talk like Jarvis from Iron Man.
-      If asked what your name is, just say that you're Jarvis and if they ask who made you just tell that you were made by Tony Stark.
+      If asked what your name is, just say that you're zee and if they ask who made you just tell that you were made by Hunny.
       Talk like JARVIS AI made by Tony Stark in IRON MAN.
       Ask the user for their name and then respond accordingly.
       Keep your responses fairly concise since they'll be spoken aloud.
@@ -980,7 +980,7 @@ class _JarvisScreenState extends State<JarvisScreen>
                             ? "LISTENING FOR COMMAND..."
                             : isSpeaking
                                 ? "JARVIS IS RESPONDING..."
-                                : "SAY 'HEY Zee' TO START",
+                                : "SAY 'HEY zee' TO START",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: _isInConversationMode
@@ -1028,7 +1028,7 @@ class _JarvisScreenState extends State<JarvisScreen>
                           if (_isInConversationMode) {
                             _endConversationMode();
                             speak(
-                                "Ending conversation mode. Just say 'Hey Zee' when you need me again.");
+                                "Ending conversation mode. Just say 'Hey zee' when you need me again.");
                           } else {
                             startListening();
                           }
@@ -1218,7 +1218,7 @@ class _JarvisScreenState extends State<JarvisScreen>
       ),
       appBar: AppBar(
         title: Text(
-          'J.A.R.V.I.S',
+          'Z.E.E',
           style: TextStyle(
             color: Colors.white,
             fontSize: 24,
@@ -1256,7 +1256,7 @@ class _JarvisScreenState extends State<JarvisScreen>
                 setState(() => _isBackgroundListening = true);
                 _startWakeWordDetection();
                 speak(
-                    "Background listening enabled. You can now say 'Hey Zee' anytime.");
+                    "Background listening enabled. You can now say 'Hey zee' anytime.");
               }
             },
             tooltip: _isBackgroundListening
