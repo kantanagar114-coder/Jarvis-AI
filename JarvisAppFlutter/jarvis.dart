@@ -249,7 +249,7 @@ class JarvisScreen extends StatefulWidget {
 }
 
 class _JarvisScreenState extends State<JarvisScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   final String apiKey = "get your api";
 
   late GenerativeModel model;
