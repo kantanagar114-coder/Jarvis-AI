@@ -34,7 +34,7 @@ jobs:
 
       - name: Add Android permissions
         run: |
-          MANIFEST="jarvis_build/android/app/src/main/AndroidManifest.xml"
+          MANIFEST="Jarvis_build/android/app/src/main/AndroidManifest.xml"
           sed -i '/<application/i \
           <uses-permission android:name="android.permission.INTERNET"/>\
           <uses-permission android:name="android.permission.RECORD_AUDIO"/>\
@@ -42,12 +42,12 @@ jobs:
           <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>\
           <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>' "$MANIFEST"
 
-      - name: Build Debug APK
-        working-directory: jarvis_build
+      - name: Build Debug APK Zee
+        working-directory: Zee_build
         run: flutter build apk --debug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: jarvis-android-apk
-          path: jarvis_build/build/app/outputs/flutter-apk/app-debug.apk
+          name: Zee-android-apk
+          path: Zee_build/build/app/outputs/flutter-apk/app-debug.apk
