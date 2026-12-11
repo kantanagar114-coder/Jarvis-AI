@@ -1,4 +1,4 @@
-name: Build Jarvis Android APK
+name: Build Zee Android APK
 
 on:
   workflow_dispatch:
@@ -21,33 +21,51 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Scaffold Flutter project & install packages
+      - name: Scaffold Flutter project, rename to Zee & install packages
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          flutter create jarvis_build
-          cd jarvis_build
+          flutter create zee_build
+          cd zee_build
           flutter pub add google_generative_ai speech_to_text flutter_tts url_launcher android_intent_plus permission_handler intl audioplayers
           cp ../JarvisAppFlutter/jarvis.dart lib/main.dart
           sed -i "s/get your api/$GEMINI_API_KEY/g" lib/main.dart
           sed -i "s/compileSdk = flutter.compileSdkVersion/compileSdk = 37/g" android/app/build.gradle.kts
+          sed -i 's/android:label="zee_build"/android:label="Zee"/g' android/app/src/main/AndroidManifest.xml
+          sed -i "s/HEY JARVIS/HEY ZEE/g" lib/main.dart
+          sed -i "s/hey jarvis/hey zee/g" lib/main.dart
+          sed -i "s/lowerText.contains('jarvis')/lowerText.contains('hey zee') || lowerText.contains('hey z') || lowerText.contains('hey zi') || lowerText.contains('zee') || lowerText == 'z'/g" lib/main.dart
+          sed -i "s/J\.A\.R\.V\.I\.S\./Zee/g" lib/main.dart
+          sed -i "s/J\.A\.R\.V\.I\.S/Zee/g" lib/main.dart
+          sed -i "s/Jarvis AI/Zee AI/g" lib/main.dart
+          sed -i "s/Jarvis/Zee/g" lib/main.dart
+          sed -i 's/pauseFor: const Duration(seconds: [0-9]*)/pauseFor: const Duration(seconds: 5)/g' lib/main.dart
+          sed -i 's/listenFor: const Duration(seconds: [0-9]*)/listenFor: const Duration(seconds: 30)/g' lib/main.dart
 
-      - name: Add Android permissions
+      - name: Add Android permissions & speech recognition queries
         run: |
-          MANIFEST="Jarvis_build/android/app/src/main/AndroidManifest.xml"
+          MANIFEST="zee_build/android/app/src/main/AndroidManifest.xml"
           sed -i '/<application/i \
           <uses-permission android:name="android.permission.INTERNET"/>\
           <uses-permission android:name="android.permission.RECORD_AUDIO"/>\
           <uses-permission android:name="android.permission.BLUETOOTH"/>\
           <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>\
-          <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>' "$MANIFEST"
+          <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>\
+          <queries>\
+            <intent>\
+              <action android:name="android.speech.RecognitionService" />\
+            </intent>\
+            <intent>\
+              <action android:name="android.intent.action.TTS_SERVICE" />\
+            </intent>\
+          </queries>' "$MANIFEST"
 
-      - name: Build Debug APK Zee
-        working-directory: Zee_build
+      - name: Build Debug APK
+        working-directory: zee_build
         run: flutter build apk --debug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Zee-android-apk
-          path: Zee_build/build/app/outputs/flutter-apk/app-debug.apk
+          name: zee-android-apk
+          path: zee_build/build/app/outputs/flutter-apk/app-debug.apk
