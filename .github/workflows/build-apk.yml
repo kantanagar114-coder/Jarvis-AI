@@ -30,6 +30,7 @@ jobs:
           flutter pub add google_generative_ai speech_to_text flutter_tts url_launcher android_intent_plus permission_handler intl audioplayers
           cp ../JarvisAppFlutter/jarvis.dart lib/main.dart
           sed -i "s/get your api/$GEMINI_API_KEY/g" lib/main.dart
+          sed -i "s/compileSdk = flutter.compileSdkVersion/compileSdk = 37/g" android/app/build.gradle.kts
 
       - name: Add Android permissions
         run: |
