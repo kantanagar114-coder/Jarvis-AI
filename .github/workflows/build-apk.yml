@@ -1,0 +1,52 @@
+name: Build Jarvis Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Scaffold Flutter project & install packages
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          flutter create jarvis_build
+          cd jarvis_build
+          flutter pub add google_generative_ai speech_to_text flutter_tts url_launcher android_intent_plus permission_handler intl audioplayers
+          cp ../JarvisAppFlutter/jarvis.dart lib/main.dart
+          sed -i "s/get your api/$GEMINI_API_KEY/g" lib/main.dart
+
+      - name: Add Android permissions
+        run: |
+          MANIFEST="jarvis_build/android/app/src/main/AndroidManifest.xml"
+          sed -i '/<application/i \
+          <uses-permission android:name="android.permission.INTERNET"/>\
+          <uses-permission android:name="android.permission.RECORD_AUDIO"/>\
+          <uses-permission android:name="android.permission.BLUETOOTH"/>\
+          <uses-permission android:name="android.permission.BLUETOOTH_ADMIN"/>\
+          <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"/>' "$MANIFEST"
+
+      - name: Build Debug APK
+        working-directory: jarvis_build
+        run: flutter build apk --debug
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jarvis-android-apk
+          path: jarvis_build/build/app/outputs/flutter-apk/app-debug.apk
